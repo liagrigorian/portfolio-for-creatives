@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Works · Lia Grigorian</title>
+    <link rel="icon" href="assets/temp/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <style>
+      /* ===================== WORKS PAGE ===================== */
+      .page {
+        padding-bottom: 16px;
+      }
+      .w-top {
+        padding-top: 16px;
+        font-size: 15px;
+      }
+      .w-top a {
+        text-decoration: none;
+      }
+      .w-top a:hover {
+        font-style: italic;
+      }
+      .w-head {
+        margin-top: 40px;
+        position: relative;
+        z-index: 2;
+      }
+      .w-head .sel {
+        grid-column: 5/6;
+      } /* "ALL" starts at column 5 (right side) */
+      .w-head .wk {
+        grid-column: 6/9;
+        margin-top: 18px;
+      } /* "WORKS (7)" sits a little lower, in column 6 */
+      .w-list {
+        margin-top: 60px;
+        position: relative;
+        z-index: 2;
+      } /* text sits ABOVE the preview image */
+      .w-list .works {
+        margin-top: 0;
+      }
+
+      /* the preview: centered on the page, sitting BEHIND the text */
+      .w-preview {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        z-index: 1;
+        width: clamp(280px, 48vw, 760px);
+        aspect-ratio: 11/8;
+        height: auto;
+        transform: translate(-50%, -50%) scale(0.97);
+        pointer-events: none;
+        opacity: 0;
+        transition:
+          opacity 0.35s ease,
+          transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .w-preview.on {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .w-foot {
+        margin-top: auto;
+        padding-top: 120px;
+        position: relative;
+        z-index: 2;
+        font-size: 13px;
+        align-items: end;
+      }
+      .w-back {
+        grid-column: 1/4;
+        text-decoration: none;
+      }
+      .w-about {
+        grid-column: 8/9;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .w-back:hover,
+      .w-about:hover {
+        font-style: italic;
+      }
+
+      @media (max-width: 720px) {
+        .w-head {
+          margin-top: 36px;
+        }
+        .w-head .sel {
+          grid-column: 2/3;
+        }
+        .w-head .wk {
+          grid-column: 3/5;
+        }
+        .w-list {
+          margin-top: 44px;
+        }
+        .w-preview {
+          width: 84vw;
+        }
+        .w-back {
+          grid-column: 1/3;
+        }
+        .w-about {
+          grid-column: 3/5;
+          text-align: right;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .w-preview {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="w-top"><a href="/">—Lia Grigorian</a></header>
+
+      <div class="grid sec-head w-head">
+        <em class="sel">ALL</em>
+        <span class="wk"><em>WORKS</em><em>(7)</em></span>
+      </div>
+
+      <!-- THE LIST: same as the main page. Change a project's link/name/label here. -->
+      <div class="w-list">
+        <h2 class="works" id="works">
+          <span class="item"
+            ><a href="project-4.html">Conari<sup>2027 BR</sup></a
+            ><span class="sep">/</span></span
+          >
+          <span class="item"
+            ><a href="project-5.html">Sorbet Space<sup>2026 BR</sup></a
+            ><span class="sep">/</span></span
+          >
+          <span class="item"
+            ><a href="project-2.html">Notesync<sup>2026 BR</sup></a
+            ><span class="sep">/</span></span
+          >
+          <span class="item"
+            ><a href="project-6.html">At ease<sup>2026 TP</sup></a
+            ><span class="sep">/</span></span
+          >
+          <span class="item"
+            ><a href="project-7.html">Intangible Collection<sup>2026 ED</sup></a
+            ><span class="sep">/</span></span
+          >
+          <span class="item"
+            ><a href="project-1.html">The Library<sup>2026 ED</sup></a
+            ><span class="sep">/</span></span
+          >
+          <span class="item"
+            ><a href="project-3.html">NOJI<sup>2025 BR</sup></a></span
+          >
+        </h2>
+      </div>
+
+      <footer class="grid w-foot">
+        <a class="w-back" href="/">Back to Main?</a>
+        <a class="w-about" href="about.html">Or about Lia?</a>
+      </footer>
+    </div>
+
+    <img class="w-preview" id="preview" alt="" />
+
+    <!-- Smooth scrolling library (needs internet) -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script>
+      /* =====================================================
+   CONTENT: the hover image for each project, in the same
+   order as the list above. Leave "" for a grey box.
+   Conari, Sorbet Space, Notesync, At ease,
+   Intangible Collection, The Library, NOJI
+   ===================================================== */
+      const previews = ["", "", "", "", "", "", ""];
+
+      const BLANK =
+        "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+      const setSrc = (el, src) => {
+        el.src = src || BLANK;
+      };
+
+      /* ===== SMOOTH SCROLL ===== */
+      if (
+        typeof Lenis !== "undefined" &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+        const tick = (t) => {
+          lenis.raf(t);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      /* ===== HOVER PREVIEW (centered, behind the text) ===== */
+      const prev = document.getElementById("preview");
+      setSrc(prev, "");
+      document.querySelectorAll("#works a").forEach((a, i) => {
+        a.addEventListener("mouseenter", () => {
+          setSrc(prev, previews[i]);
+          prev.classList.add("on");
+        });
+        a.addEventListener("mouseleave", () => prev.classList.remove("on"));
+      });
+
+      /* ===== CURSOR TRAIL ===== */
+      const WORD = "made with passion"; // change the word here
+      const EASE = 0.3;
+      const FLOAT = 1.5;
+      const SPEED = 0.0006;
+      const WAVE = 0.35;
+
+      if (
+        matchMedia("(hover:hover)").matches &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const letters = [...WORD].map((ch) => {
+          const el = document.createElement("span");
+          el.className = "cursor-letter";
+          el.textContent = ch;
+          document.body.appendChild(el);
+          return { el, x: 0, y: 0, w: el.getBoundingClientRect().width };
+        });
+        let mx = 0,
+          my = 0,
+          started = false;
+        const show = (on) =>
+          letters.forEach((l) => (l.el.style.opacity = on ? 1 : 0));
+
+        window.addEventListener("mousemove", (e) => {
+          mx = e.clientX + 16;
+          my = e.clientY + 16;
+          if (!started || letters.some((l) => !l.w)) {
+            letters.forEach((l) => (l.w = l.el.getBoundingClientRect().width));
+            let x = mx;
+            letters.forEach((l) => {
+              l.x = x;
+              l.y = my;
+              x += l.w;
+            });
+            started = letters.every((l) => l.w > 0);
+          }
+          show(true);
+        });
+        document.addEventListener("mouseleave", () => show(false));
+
+        (function tick(t) {
+          letters.forEach((l, i) => {
+            const p = letters[i - 1];
+            const tx = i === 0 ? mx : p.x + p.w;
+            const ty = i === 0 ? my : p.y;
+            l.x += (tx - l.x) * EASE;
+            l.y += (ty - l.y) * EASE;
+            const bob = Math.sin(t * SPEED * 2 * Math.PI + i * WAVE) * FLOAT;
+            l.el.style.transform = `translate(${l.x}px,${l.y + bob}px)`;
+          });
+          requestAnimationFrame(tick);
+        })(0);
+      }
+    </script>
+  </body>
+</html>

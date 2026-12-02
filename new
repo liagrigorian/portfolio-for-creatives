@@ -10,7 +10,7 @@
     <div class="page">
       <!-- HERO -->
       <header class="grid hero">
-        <div class="name">Lia Grigorian——</div>
+        <div class="name">——Lia Grigorian</div>
         <p class="bio">
           branding, typography, print and packaging designer, bringing
           curiosity, attention to detail, and a willingness to explore ideas and
@@ -104,7 +104,11 @@
       const slides = [
         { img: "", title: "Another project", meta: "Branding_2026" },
         { img: "", title: "The Library", meta: "Editorial_2026" },
-        { img: "", title: "Notesync", meta: "Branding_2026" },
+        {
+          img: "assets/temp/project3cover.jpg",
+          title: "Notesync",
+          meta: "Branding_2026",
+        },
         { img: "", title: "NOJI", meta: "Branding_2025" },
       ];
       const INTERVAL = 4000; // ms between slides
