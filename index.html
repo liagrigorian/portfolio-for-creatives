@@ -202,9 +202,9 @@
           </div>
           <em class="k1"></em><span class="v1">Spring 2025 — Fall 2026</span>
           <p class="v-p">
-            This...branding, typography, print and packaging designer, bringing
-            curiosity, attention to detail, and a willingness to explore ideas
-            and create meaningful visual solutions.
+            Captured memories, digital inpiration that brings back warm and
+            energizing feelings. Hover over each to see my comment on it and
+            when the photo was taken.
           </p>
         </div>
       </section>
@@ -234,14 +234,34 @@
       /* Hero slider: images + captions, in order */
       const slides = [
         { img: "", title: "Another project", meta: "Branding_2026" },
-        { img: "", title: "The Library", meta: "Editorial_2026" },
-        { img: "", title: "Notesync", meta: "Branding_2026" },
-        { img: "", title: "NOJI", meta: "Branding_2025" },
+        {
+          img: "assets/temp/slider_library.jpg",
+          title: "The Library",
+          meta: "Editorial_2026",
+        },
+        {
+          img: "assets/temp/slider_notesync.jpg",
+          title: "Notesync",
+          meta: "Branding_2026",
+        },
+        {
+          img: "assets/temp/slider_noji.jpg",
+          title: "NOJI",
+          meta: "Branding_2025",
+        },
       ];
 
       /* Hover preview for each project title, in order:
    Conari, Sorbet Space, Notesync, At ease, Intangible Collection, The Library, NOJI */
-      const previews = ["", "", "", "", "", "", ""];
+      const previews = [
+        "",
+        "",
+        "assets/temp/preview_noji.jpg",
+        "",
+        "",
+        "assets/temp/preview_library.jpg",
+        "",
+      ];
 
       /* Archive: 8 images, left to right. fig = label, date, text = shown on hover */
       const archive = [
@@ -254,44 +274,44 @@
         {
           img: "assets/temp/archive_image_2.png",
           fig: "Fig. 02",
-          date: "Spring 2025",
-          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+          date: "Summer 2026",
+          text: "We were renting a house with my mom and sister, made some sweet memories in those two days of stay. Took this when it randomly popped up on my Pinterest in the kitchen of that house. Should I really dive deep into how much this got to me?",
         },
         {
           img: "assets/temp/archive_image_3.png",
           fig: "Fig. 03",
-          date: "Summer 2025",
-          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+          date: "Spring 2026",
+          text: "On the streets of Hong Kong.",
         },
         {
           img: "assets/temp/archive_image_4.png",
           fig: "Fig. 04",
-          date: "Summer 2025",
-          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+          date: "Summer 2026",
+          text: "A spread from Kostas Murkudis Hardcover by DAAB Press, hardcover. Found under the piano in the rented house.",
         },
         {
           img: "assets/temp/archive_image_5.png",
           fig: "Fig. 05",
-          date: "Fall 2025",
-          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+          date: "Summer 2025",
+          text: "Who said you only have to take a picture of your food before you enjoy the plate?",
         },
         {
           img: "assets/temp/archive_image_6.png",
           fig: "Fig. 06",
-          date: "Fall 2025",
-          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+          date: "Summer 2024",
+          text: "My mom uses those my sister and I made to hold her makeup brushes and rings.",
         },
         {
           img: "assets/temp/archive_image_7.png",
           fig: "Fig. 07",
-          date: "Fall 2026",
-          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+          date: "Summer 2026",
+          text: "I really wish I remembered the name of that book.",
         },
         {
           img: "assets/temp/archive_image_8.png",
           fig: "Fig. 08",
-          date: "Fall 2026",
-          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+          date: "Summer 2026",
+          text: "Something about this plate and the lighting. It was delicious :)",
         },
         {
           img: "assets/temp/archive_image_9.png",
@@ -393,8 +413,8 @@
       /* ===== 3. ARCHIVE HOVER ===== */
       const ARCH_DEFAULT = {
         fig: "",
-        date: "Spring 2025 — Fall 2026",
-        text: "This...branding, typography, print and packaging designer, bringing curiosity, attention to detail, and a willingness to explore ideas and create meaningful visual solutions.",
+        date: "Summer 2024 — Winter 2027",
+        text: "Captured memories, digital inpiration that brings back warm and energizing feelings. Hover over each to see my comment on each and when it was taken. ",
       };
       const big = document.getElementById("archiveBig");
       const info = document.getElementById("archInfo");

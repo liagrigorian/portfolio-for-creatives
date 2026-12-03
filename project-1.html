@@ -201,7 +201,7 @@
     <div class="page">
       <main class="project">
         <div class="p-left">
-          <div class="p-name"><a href="index.html">——Lia Grigorian</a></div>
+          <div class="p-name"><a href="index.html">Lia Grigorian——</a></div>
 
           <div class="p-main">
             <h1 class="p-title" id="pTitle"></h1>
@@ -241,23 +241,34 @@
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
     <script>
       /* =====================================================
-   CONTENT: edit this block for each project.
-   To make another project page, copy this whole file
-   (e.g. to project-2.html) and change only this block.
-   img: "images/library-1.jpg"  (leave "" for a grey box)
-   size: "wide" = full width, "half" = half width (two halves sit side by side)
-   ratio: shape of the box on computer, width / height
-   phone: shape of the box on a phone (optional)
-   ===================================================== */
+         CONTENT: edit this block for each project.
+         To make another project page, copy this whole file
+         (e.g. to project-2.html) and change only this block.
+         img: "images/library-1.jpg"  (leave "" for a grey box)
+         size: "wide" = full width, "half" = half width (two halves sit side by side)
+         ratio: shape of the box on computer, width / height
+         phone: shape of the box on a phone (optional)
+         ===================================================== */
       const PROJECT = {
-        title: "The Library",
-        sub: "Editorial Design",
+        title: "NOJI - Tokyo Truffle House",
+        sub: "Brand Identity",
         year: "2025",
-        details: "Spreads (40), Covers (3)",
-        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        details:
+          "Brand Guidelines, Packaging Design (3), Menu Design, Business cards",
+        text: "野路 (Noji) translates to “a path through a field,” evoking a sense of exploration, nature, and quiet discovery — a philosophy that reflects the journey of discovering truffles. NOJI reimagines truffles as an ingredient for everyday discovery, making their distinctive flavour and appeal more approachable. Inspired by Japan's appreciation for craftsmanship, seasonal ingredients, and thoughtful design, the brand brings together culinary storytelling and curated experiences. Through its visual identity, packaging, and overall brand experience, NOJI encourages curiosity and makes exploring something unfamiliar feel inviting, accessible, and a little more extraordinary.",
         images: [
-          { img: "", size: "wide", ratio: 1.93, phone: 1.55 },
-          { img: "", size: "half", ratio: 0.96, phone: 0.75 },
+          {
+            img: "assets/temp/noji_project_image_1.png",
+            size: "wide",
+            ratio: 1.93,
+            phone: 1.55,
+          },
+          {
+            img: "assets/temp/noji_project_image_2.png",
+            size: "wide",
+            ratio: 1.93,
+            phone: 1.55,
+          },
           { img: "", size: "half", ratio: 0.96, phone: 0.75 },
           { img: "", size: "wide", ratio: 1.59, phone: 1.27 },
         ],
@@ -299,7 +310,7 @@
       }
 
       /* ===== IMAGES POP IN SLOWLY AS YOU SCROLL =====
-   Each image grows from a little smaller and fades in as it rises into view. */
+         Each image grows from a little smaller and fades in as it rises into view. */
       const POP_FROM = 0.86; // starting size (1 = full size). Lower = bigger pop
       const POP_EASE = 0.07; // lower = slower, floatier
       const POP_AT = 0.55; // how far up the screen an image gets before it's fully in
