@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <title>Lia Grigorian – Brand Identity Designer</title>
+    <meta
+      name="description"
+      content="I am a graphic designer, specializing in branding, typography and visual communicatio. Based in Vancouver, Canada (ADD MORE) -3-"
+    />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lia Grigorian</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="#" />
+    <link rel="icon" type="image/png+xml" href="assets/temp/favicon.png" />
     <link rel="icon" href="assets/temp/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles/style.css" />
     <script>
@@ -20,6 +26,36 @@
       } catch (e) {}
     </script>
   </head>
+  <script>
+    (function () {
+      if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+      var SIZE = 14;
+      var sq = document.createElement("div");
+      sq.className = "cursor-square";
+      document.body.appendChild(sq);
+      document.documentElement.classList.add("has-square");
+      window.addEventListener("mousemove", function (e) {
+        sq.style.transform =
+          "translate(" +
+          (e.clientX - SIZE / 2) +
+          "px," +
+          (e.clientY - SIZE / 2) +
+          "px)";
+        sq.style.opacity = 1;
+      });
+      document.addEventListener("mouseleave", function () {
+        sq.style.opacity = 0;
+      });
+      var CLICKABLE =
+        'a, button, [role="button"], .thumbs figure, summary, label';
+      document.addEventListener("mouseover", function (e) {
+        sq.classList.toggle(
+          "is-link",
+          !!(e.target.closest && e.target.closest(CLICKABLE)),
+        );
+      });
+    })();
+  </script>
   <body>
     <!-- WELCOME POPUP -->
     <div
@@ -112,7 +148,7 @@
       <!-- ARCHIVE -->
       <section id="archive">
         <div class="grid sec-head arch-head">
-          <span class="wk"><em>ARCHIVE</em><em>(5)</em></span>
+          <span class="wk"><em>ARCHIVE</em><em>(10)</em></span>
         </div>
 
         <div class="thumbs-wrap">
@@ -209,49 +245,49 @@
       /* Archive: 8 images, left to right. fig = label, date, text = shown on hover */
       const archive = [
         {
-          img: "",
+          img: "assets/temp/archive_image_1.png",
           fig: "Fig. 01",
-          date: "Spring 2025",
-          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+          date: "Fall 2026",
+          text: "Behind the scenes of my first retail job. Could catch a break in between busy runs.",
         },
         {
-          img: "",
+          img: "assets/temp/archive_image_2.png",
           fig: "Fig. 02",
           date: "Spring 2025",
           text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
         },
         {
-          img: "",
+          img: "assets/temp/archive_image_3.png",
           fig: "Fig. 03",
           date: "Summer 2025",
           text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
         },
         {
-          img: "",
+          img: "assets/temp/archive_image_4.png",
           fig: "Fig. 04",
           date: "Summer 2025",
           text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
         },
         {
-          img: "",
+          img: "assets/temp/archive_image_5.png",
           fig: "Fig. 05",
           date: "Fall 2025",
           text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
         },
         {
-          img: "",
+          img: "assets/temp/archive_image_6.png",
           fig: "Fig. 06",
           date: "Fall 2025",
           text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
         },
         {
-          img: "",
+          img: "assets/temp/archive_image_7.png",
           fig: "Fig. 07",
           date: "Fall 2026",
           text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
         },
         {
-          img: "",
+          img: "assets/temp/archive_image_8.png",
           fig: "Fig. 08",
           date: "Fall 2026",
           text: "Insert some text about the image, whats it about, where it was done or taken and many more.",

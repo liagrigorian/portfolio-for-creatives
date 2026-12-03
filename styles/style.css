@@ -1,12 +1,12 @@
 /* ===== FONT: change this one line when you pick your font ===== */
 :root {
   --font: "Times New Roman", Times, serif;
-  --ink: #060f23;
+  --ink: #08142e;
   --bg: #fff;
   --grey: #d9d9d9;
   --gap: 8px;
   --pad: 16px;
-  --big: clamp(34px, 4.9vw, 66px); /* project titles */
+  --big: clamp(60px, 5.6vw, 80px); /* project titles */
   --contact: clamp(36px, 7vw, 92px); /* email + socials at the bottom */
 }
 * {
@@ -102,10 +102,10 @@ html.lenis body {
 }
 .slider-window {
   position: relative;
-  height: clamp(260px, 36vw, 340px);
+  aspect-ratio: 3/2;
   overflow: hidden;
   background: var(--grey);
-}
+} /* fixed 3:2 shape at every screen size */
 .slide {
   position: absolute;
   inset: 0;
@@ -438,11 +438,9 @@ html.welcome-on .cursor-letter {
   .slider {
     grid-column: 1/-1;
     grid-row: 5;
-    margin: 56px 5% 0 12%;
-  }
-  .slider-window {
-    height: clamp(180px, 55vw, 260px);
-  }
+    width: min(83%, 420px);
+    margin: 56px auto 0;
+  } /* centered, and never bigger than 420px */
   .sec-head {
     margin-top: 110px;
   }
@@ -505,4 +503,26 @@ html.welcome-on .cursor-letter {
   .welcome.hide {
     transition: none;
   }
+}
+
+/* ===== CURSOR: black square everywhere, a little smaller over clickable things ===== */
+html,
+body,
+* {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='14' height='14' fill='%23000'/%3E%3C/svg%3E")
+      7 7,
+    auto !important;
+}
+a,
+a *,
+button,
+button *,
+[role="button"],
+.thumbs figure,
+.thumbs figure * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%23000'/%3E%3C/svg%3E")
+      5 5,
+    pointer !important;
 }
