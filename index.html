@@ -149,6 +149,7 @@
       <section id="archive">
         <div class="grid sec-head arch-head">
           <span class="wk"><em>ARCHIVE</em><em>(10)</em></span>
+          <button class="arch-click" id="archClick" type="button">Click</button>
         </div>
 
         <div class="thumbs-wrap">
@@ -210,10 +211,10 @@
 
       <!-- CONTACT -->
       <footer class="contact">
-        <a href="https://www.instagram.com/in2findit/">in. @in2findit</a>
+        <a href="https://www.instagram.com/in2findit/">in.@in2findit</a>
         <a href="mailto:e.lialia241202@gmail.com">e.lialia241202@gmail.com</a>
         <a class="r" href="https://www.linkedin.com/in/liagrigorian/"
-          >lin. @liagrigorian</a
+          >li.@liagrigorian</a
         >
       </footer>
     </div>
@@ -289,6 +290,12 @@
         {
           img: "assets/temp/archive_image_8.png",
           fig: "Fig. 08",
+          date: "Fall 2026",
+          text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
+        },
+        {
+          img: "assets/temp/archive_image_9.png",
+          fig: "Fig. 09",
           date: "Fall 2026",
           text: "Insert some text about the image, whats it about, where it was done or taken and many more.",
         },
@@ -410,10 +417,38 @@
         }, 150);
       }
 
-      document.querySelectorAll("#thumbs figure").forEach((fig, i) => {
-        const d = archive[i] || ARCH_DEFAULT;
-        setSrc(fig.querySelector("img"), d.img);
+      /* "Click" shows the next set of archive images */
+      const thumbs = document.getElementById("thumbs");
+      const figs = [...document.querySelectorAll("#thumbs figure")];
+      let page = 0;
+      const perPage = () =>
+        figs.filter((f) => f.offsetParent !== null).length || figs.length;
+      const entry = (i) => archive[page * perPage() + i];
+
+      function renderArchive() {
+        figs.forEach((fig, i) => {
+          const d = entry(i);
+          fig.style.visibility = d ? "visible" : "hidden";
+          fig.querySelector("figcaption").textContent =
+            "(fig. " + String(page * perPage() + i + 1).padStart(2, "0") + ")";
+          setSrc(fig.querySelector("img"), d ? d.img : "");
+        });
+      }
+      renderArchive();
+
+      document.getElementById("archClick").addEventListener("click", () => {
+        thumbs.classList.add("fade");
+        setTimeout(() => {
+          page = (page + 1) * perPage() < archive.length ? page + 1 : 0;
+          renderArchive();
+          thumbs.classList.remove("fade");
+        }, 250);
+      });
+
+      figs.forEach((fig, i) => {
         fig.addEventListener("mouseenter", () => {
+          const d = entry(i);
+          if (!d) return;
           setSrc(big, d.img);
           big.classList.add("on");
           showInfo(d);

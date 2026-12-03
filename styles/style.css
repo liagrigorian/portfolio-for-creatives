@@ -526,3 +526,28 @@ button *,
       5 5,
     pointer !important;
 }
+
+/* Archive: Click button + fade between pages */
+.thumbs {
+  transition: opacity 0.25s;
+}
+.thumbs.fade {
+  opacity: 0;
+}
+.arch-click {
+  grid-column: 8/9;
+  justify-self: end;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.arch-click {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.arch-click:hover {
+  font-style: italic;
+}
