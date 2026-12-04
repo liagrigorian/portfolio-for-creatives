@@ -602,3 +602,49 @@ button *,
     margin-top: 0;
   }
 }
+/* works page: text flips light over dark images, stays dark over white */
+.w-list {
+  mix-blend-mode: difference;
+}
+.w-list .works,
+.w-list .works a {
+  color: #eee5d0;
+}
+/* ===== intro text: Cardinal Fruit Medium + Indivisible caps ===== */
+@font-face {
+  font-family: "Indivisible";
+  src: url("../assets/fonts/Indivisible-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cardinal Fruit Medium";
+  src: url("../assets/fonts/CardinalFruit-Medium.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.bio,
+.now {
+  font-family: "Cardinal Fruit Medium", "Times New Roman", Times, serif;
+  line-height: 1.1; /* no font-size here, so it stays at the page size (15px) */
+}
+.bio .ind,
+.now .ind {
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  line-height: 1.15;
+}
+
+.cursor-letter {
+  font-family: "Cardinal Fruit", "Times New Roman", Times, serif;
+  font-size: 14px;
+}
+
+a.more {
+  font-family: "Cardinal Fruit Medium", "Times New Roman", Times, serif;
+  line-height: 1.1;
+}
