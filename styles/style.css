@@ -6,7 +6,7 @@
   --grey: #d9d9d9;
   --gap: 8px;
   --pad: 16px;
-  --big: clamp(60px, 5.6vw, 80px); /* project titles */
+  --big: clamp(70px, 5.8vw, 90px); /* project titles */
   --contact: clamp(36px, 7vw, 92px); /* email + socials at the bottom */
 }
 * {
@@ -151,7 +151,7 @@ html.lenis body {
 .works {
   font-weight: 400;
   font-size: var(--big);
-  line-height: 1.5;
+  line-height: 1;
   margin-top: 60px;
   position: relative;
   display: flex;
@@ -550,4 +550,55 @@ button *,
 }
 .arch-click:hover {
   font-style: italic;
+}
+
+/* ===== Cardinal Fruit: headers, project names, contact ===== */
+@font-face {
+  font-family: "Cardinal Fruit";
+  src: url("../assets/fonts/CardinalFruit-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cardinal Fruit";
+  src: url("../assets/fonts/CardinalFruit-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.works,
+.contact,
+.sec-head,
+.w-head {
+  font-family: "Cardinal Fruit", "Times New Roman", Times, serif;
+}
+
+/* hover = italic */
+.works a:hover,
+.contact a:hover {
+  font-style: italic;
+  text-transform: none;
+}
+.works .sep {
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
+  font-size: 0.7em;
+  vertical-align: 0.12em;
+}
+/* narrow screens: one title per line, no slashes, text stays big */
+@media (max-width: 900px) {
+  .works {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: clamp(40px, 9vw, 64px); /* shrinks a little, never tiny */
+    line-height: 1.02;
+  }
+  .works .sep {
+    display: none;
+  }
+  .works .item {
+    white-space: normal;
+    margin-top: 0;
+  }
 }

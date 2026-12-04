@@ -7,7 +7,7 @@
   --stripe: #f3f3f3;
   --gap: 8px;
   --pad: 16px;
-  --big: clamp(28px, 4.7vw, 56px);
+  --big: clamp(40px, 5.8vw, 56px);
 }
 * {
   box-sizing: border-box;
@@ -136,7 +136,7 @@ a.u:hover {
 .works {
   font-weight: 400;
   font-size: var(--big);
-  line-height: 1.12;
+  line-height: 1;
   margin-top: 44px;
   position: relative;
 }

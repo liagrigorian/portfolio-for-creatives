@@ -12,6 +12,18 @@
     <link rel="icon" type="image/png+xml" href="assets/temp/favicon.png" />
     <link rel="icon" href="assets/temp/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
     <script>
       /* Welcome popup: shows on first entry only, not on refresh.
    (To preview it again: open the site in a new tab, or add ?welcome to the address.) */
@@ -550,6 +562,22 @@
           requestAnimationFrame(tick);
         })(0);
       }
+      /* keep the slashes still on hover: each link keeps the width of its widest version (normal or italic) */
+      function lockWorksWidths() {
+        document.querySelectorAll(".works a").forEach((a) => {
+          a.style.display = "inline-block";
+          a.style.minWidth = "0";
+          const w1 = a.getBoundingClientRect().width;
+          a.style.fontStyle = "italic";
+          const w2 = a.getBoundingClientRect().width;
+          a.style.fontStyle = "";
+          a.style.minWidth = Math.max(w1, w2) + "px";
+        });
+      }
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(
+        lockWorksWidths,
+      );
+      window.addEventListener("resize", lockWorksWidths);
     </script>
   </body>
 </html>
