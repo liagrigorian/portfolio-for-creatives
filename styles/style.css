@@ -1,13 +1,16 @@
 /* ===== FONT: change this one line when you pick your font ===== */
 :root {
-  --font: "Times New Roman", Times, serif;
+  --font: "Instrument Serif", "Times New Roman", Times, serif;
   --ink: #08142e;
   --bg: #fff;
   --grey: #d9d9d9;
   --gap: 8px;
   --pad: 16px;
-  --big: clamp(70px, 5.8vw, 90px); /* project titles */
-  --contact: clamp(36px, 7vw, 92px); /* email + socials at the bottom */
+  --big: clamp(72px, 7.4vw, 118px); /* project titles */
+  --contact: clamp(36px, 6.5vw, 96px); /* email + socials at the bottom */
+  --thumb-gap: 0px; /* space between archive images (0 = touching) */
+  --big-cols: 3; /* how many columns wide the big hover image is */
+  --thumb-cols: 8; /* archive images per row (8 on desktop, 6 on smaller windows, 4 on phones) */
 }
 * {
   box-sizing: border-box;
@@ -78,6 +81,12 @@ html.lenis body {
   grid-column: 1/4;
   grid-row: 1;
 }
+.loc {
+  grid-column: 6/9;
+  grid-row: 1;
+  justify-self: end;
+  text-align: right;
+}
 .bio {
   grid-column: 2/5;
   grid-row: 2;
@@ -95,11 +104,11 @@ html.lenis body {
   margin-top: 60px;
 }
 .slider {
-  grid-column: 6/9;
-  grid-row: 1/6;
-  margin-top: -16px;
+  grid-column: 7/9;
+  grid-row: 2/6;
+  margin-top: 90px;
   margin-right: calc(var(--pad) * -1);
-}
+} /* small, top lines up with the bio */
 .slider-window {
   position: relative;
   aspect-ratio: 3/2;
@@ -135,6 +144,8 @@ html.lenis body {
 .sec-head {
   margin-top: 200px;
   align-items: start;
+  font-size: 18px; /* SELECT WORK (7) and ARCHIVE (10) */
+  line-height: 1.1;
 }
 #work {
   scroll-margin-top: -150px;
@@ -151,14 +162,15 @@ html.lenis body {
 .works {
   font-weight: 400;
   font-size: var(--big);
-  line-height: 1;
+  line-height: 0.98;
   margin-top: 60px;
   position: relative;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
-  column-gap: 0.3em;
-} /* left aligned: titles wrap from the left */
+  justify-content: center;
+  text-align: center;
+  column-gap: 0.32em;
+} /* centered, titles wrap onto new lines */
 .works .item {
   white-space: nowrap;
   margin-top: 0.12em;
@@ -176,22 +188,30 @@ html.lenis body {
   display: inline-block;
   vertical-align: top;
   position: relative;
-  top: 19px;
-  margin-left: 3px;
-  font-size: 12px;
-  font-style: italic;
+  top: 0.22em;
+  margin-left: 6px;
+  font-family: "Indivisible", Arial, sans-serif;
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.02em;
   line-height: 1;
+}
+.works sup::before {
+  content: "(";
+}
+.works sup::after {
+  content: ")";
 }
 .works .sep {
   display: inline-block;
   margin-left: 0.12em;
 }
 .tail {
-  margin-top: 80px;
+  margin-top: 150px;
   font-size: 14px;
 }
 .tail span {
-  grid-column: 6/9;
+  grid-column: 7/9;
 }
 
 /* Hover preview that follows the cursor */
@@ -217,16 +237,18 @@ html.lenis body {
 /* ===== ARCHIVE ===== */
 .arch-head {
   margin-top: 200px;
+  align-items: baseline;
 }
 .arch-head .wk {
   margin-top: 0;
 }
 .thumbs-wrap {
   position: relative;
-  margin-top: 56px;
+  margin: 56px calc(var(--pad) * -1) 0; /* archive images run edge to edge */
 }
 .thumbs {
   margin-top: 0;
+  column-gap: var(--thumb-gap);
 }
 .thumbs figure {
   cursor: pointer;
@@ -238,8 +260,9 @@ html.lenis body {
   cursor: pointer;
 } /* same 3:2 rectangle as the big hover image */
 .thumbs figcaption {
+  padding-left: 8px;
   margin-top: 5px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1;
 }
 
@@ -249,8 +272,14 @@ html.lenis body {
   z-index: 5;
   top: 0;
   pointer-events: none;
-  left: calc((100% - 7 * var(--gap)) / 8 + var(--gap));
-  width: calc(3 * (100% - 7 * var(--gap)) / 8 + 2 * var(--gap));
+  left: calc(
+    (100% - (var(--thumb-cols) - 1) * var(--thumb-gap)) / var(--thumb-cols) +
+      var(--thumb-gap)
+  );
+  width: calc(
+    var(--big-cols) * (100% - (var(--thumb-cols) - 1) * var(--thumb-gap)) /
+      var(--thumb-cols) + (var(--big-cols) - 1) * var(--thumb-gap)
+  );
   height: auto;
   aspect-ratio: 3/2;
   background: #b3b3b3;
@@ -273,18 +302,14 @@ html.lenis body {
   align-content: start;
   min-height: 190px;
 } /* fixed height: text changes never push the page */
-.links {
-  grid-column: 1/3;
-  grid-row: 1/4;
-  display: flex;
-  flex-direction: column;
-}
 .k1 {
-  grid-column: 5/6;
-  font-style: normal;
+  display: none; /* the "Fig. 01" label is no longer shown */
 }
 .v1 {
   grid-column: 6/9;
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 14px;
 }
 .k1,
 .v1 {
@@ -296,6 +321,8 @@ html.lenis body {
   max-width: 420px;
   margin-top: 6px;
   min-height: 5em;
+  font-size: 15px;
+  line-height: 1.1;
 }
 /* text on the right fades while it changes */
 .info .k1,
@@ -313,20 +340,127 @@ html.lenis body {
 .contact {
   position: relative;
   font-size: var(--contact);
-  line-height: 1;
+  line-height: 0.92;
   margin-top: auto;
   padding-top: 120px;
   letter-spacing: -0.01em;
+  align-items: end;
 }
-.contact a {
-  text-decoration: none;
+.c-main {
+  grid-column: 1/-1;
+  grid-row: 1;
+}
+.c-main a {
   display: block;
+  text-decoration: none;
 }
-.contact a:hover {
+.c-main a:hover {
   font-style: italic;
 }
-.contact .r {
-  margin-left: 50%;
+.c-links,
+.c-credit {
+  position: relative;
+  z-index: 1;
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.c-links {
+  grid-column: 8/9;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 55px;
+  display: flex;
+  flex-direction: column;
+}
+.contact .c-links a:hover {
+  font-style: normal;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.c-credit {
+  grid-column: 7/9;
+  grid-row: 1;
+  align-self: end;
+  padding-right: 40px;
+}
+
+/* ===== PHONE VIEWER: tap an archive image to open it full screen ===== */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: #fff;
+  padding: var(--pad);
+  flex-direction: column;
+}
+.lightbox.on {
+  display: flex;
+}
+html.lb-open {
+  overflow: hidden;
+}
+.lightbox button {
+  -webkit-tap-highlight-color: transparent;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.lb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 20px;
+  line-height: 1.1;
+}
+.lb-close {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.lb-stage {
+  margin-top: 28px;
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.lb-stage img {
+  height: auto;
+  aspect-ratio: 3/2;
+}
+.lb-nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 640px;
+  margin: 18px auto 0;
+  font-size: 40px;
+  line-height: 1;
+}
+.lb-nav button {
+  padding: 4px 8px;
+}
+.lb-cap {
+  width: 100%;
+  max-width: 640px;
+  margin: 24px auto 0;
+}
+.lb-date {
+  display: block;
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.lb-text {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.2;
 }
 
 /* ===== WELCOME POPUP ===== */
@@ -407,8 +541,35 @@ html.welcome-on .cursor-letter {
 }
 
 /* ===== RESPONSIVE ===== */
+/* smaller windows: 6 archive images per row instead of 8, so they don't get tiny */
+@media (max-width: 1100px) {
+  :root {
+    --thumb-cols: 6;
+    --big-cols: 2;
+  }
+  .thumbs {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .thumbs figure:nth-child(n + 7) {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .c-links {
+    grid-column: 1/4;
+    grid-row: 2;
+    margin-top: 40px;
+  }
+  .c-credit {
+    grid-column: 4/9;
+    grid-row: 2;
+    margin-top: 40px;
+    align-self: start;
+  }
+}
 @media (max-width: 720px) {
   :root {
+    --thumb-cols: 4;
     --big: clamp(28px, 7.8vw, 44px);
     --contact: clamp(26px, 8.4vw, 42px);
   }
@@ -419,7 +580,10 @@ html.welcome-on .cursor-letter {
     grid-template-columns: repeat(4, 1fr);
   }
   .name {
-    grid-column: 1/-1;
+    grid-column: 1/3;
+  }
+  .loc {
+    grid-column: 3/5;
   }
   .bio {
     grid-column: 1/4;
@@ -465,20 +629,20 @@ html.welcome-on .cursor-letter {
   .v-p {
     min-height: 7em;
   }
-  .k1 {
-    grid-column: 1/2;
-  }
   .v1,
   .v-p {
-    grid-column: 2/5;
+    grid-column: 1/5;
   }
-  .links {
-    grid-column: 4/5;
-    grid-row: 4;
-    margin-top: 70px;
+  .c-links {
+    grid-column: 1/3;
+    grid-row: 2;
+    margin-top: 40px;
   }
-  .contact .r {
-    margin-left: 25%;
+  .c-credit {
+    grid-column: 3/5;
+    grid-row: 2;
+    margin-top: 40px;
+    padding-right: 0;
   }
   .preview {
     display: none;
@@ -541,38 +705,23 @@ button *,
   border: 0;
   padding: 0;
   font: inherit;
+  font-size: 15px;
   color: inherit;
   cursor: pointer;
-}
-.arch-click {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
+
 .arch-click:hover {
   font-style: italic;
 }
 
-/* ===== Cardinal Fruit: headers, project names, contact ===== */
-@font-face {
-  font-family: "Cardinal Fruit";
-  src: url("../assets/fonts/CardinalFruit-Regular.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Cardinal Fruit";
-  src: url("../assets/fonts/CardinalFruit-Italic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-
+/* ===== Instrument Serif (loaded from Google Fonts in the <head>): headers, project names, contact ===== */
 .works,
 .contact,
 .sec-head,
 .w-head {
-  font-family: "Cardinal Fruit", "Times New Roman", Times, serif;
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
 }
 
 /* hover = italic */
@@ -582,20 +731,53 @@ button *,
   text-transform: none;
 }
 .works .sep {
-  font-family: "Instrument Serif", "Times New Roman", Times, serif;
-  font-size: 0.7em;
-  vertical-align: 0.12em;
+  display: none; /* no slashes between the titles any more */
+}
+/* every second title is italic; on hover it flips (italic becomes upright, upright becomes italic) */
+.works .item:nth-child(even) a {
+  font-style: italic;
+}
+.works .item:nth-child(even) a:hover {
+  font-style: normal;
+}
+/* legend under the titles */
+.legend {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  column-gap: var(--gap);
+  margin-top: 36px;
+  text-align: left;
+  font-family: "Indivisible", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.legend span {
+  white-space: nowrap;
+}
+.legend span:nth-child(1) {
+  grid-column: 1/3; /* (BR) at the left edge */
+}
+.legend span:nth-child(2) {
+  grid-column: 3/6; /* (ED) in the third column */
+}
+.legend span:nth-child(3) {
+  grid-column: 6/9; /* (TP) at the right edge */
+  justify-self: end;
 }
 /* narrow screens: one title per line, no slashes, text stays big */
 @media (max-width: 900px) {
   .works {
     flex-direction: column;
     align-items: flex-start;
+    text-align: left;
     font-size: clamp(40px, 9vw, 64px); /* shrinks a little, never tiny */
     line-height: 1.02;
   }
-  .works .sep {
-    display: none;
+  .legend {
+    display: block; /* phones: one under the other */
+  }
+  .legend span {
+    display: block;
   }
   .works .item {
     white-space: normal;
@@ -610,7 +792,7 @@ button *,
 .w-list .works a {
   color: #eee5d0;
 }
-/* ===== intro text: Cardinal Fruit Medium + Indivisible caps ===== */
+/* ===== intro text: Instrument Serif + Indivisible caps ===== */
 @font-face {
   font-family: "Indivisible";
   src: url("../assets/fonts/Indivisible-Regular.woff2") format("woff2");
@@ -618,17 +800,9 @@ button *,
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "Cardinal Fruit Medium";
-  src: url("../assets/fonts/CardinalFruit-Medium.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 .bio,
 .now {
-  font-family: "Cardinal Fruit Medium", "Times New Roman", Times, serif;
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
   line-height: 1.1; /* no font-size here, so it stays at the page size (15px) */
 }
 .bio .ind,
@@ -640,11 +814,11 @@ button *,
 }
 
 .cursor-letter {
-  font-family: "Cardinal Fruit", "Times New Roman", Times, serif;
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
   font-size: 14px;
 }
 
 a.more {
-  font-family: "Cardinal Fruit Medium", "Times New Roman", Times, serif;
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
   line-height: 1.1;
 }

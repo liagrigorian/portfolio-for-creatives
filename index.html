@@ -8,7 +8,6 @@
     />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="#" />
     <link rel="icon" type="image/png+xml" href="assets/temp/favicon.png" />
     <link rel="icon" href="assets/temp/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles/style.css" />
@@ -18,12 +17,7 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"
-      rel="stylesheet"
-    />
+
     <script>
       /* Welcome popup: shows on first entry only, not on refresh.
    (To preview it again: open the site in a new tab, or add ?welcome to the address.) */
@@ -38,36 +32,6 @@
       } catch (e) {}
     </script>
   </head>
-  <script>
-    (function () {
-      if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
-      var SIZE = 14;
-      var sq = document.createElement("div");
-      sq.className = "cursor-square";
-      document.body.appendChild(sq);
-      document.documentElement.classList.add("has-square");
-      window.addEventListener("mousemove", function (e) {
-        sq.style.transform =
-          "translate(" +
-          (e.clientX - SIZE / 2) +
-          "px," +
-          (e.clientY - SIZE / 2) +
-          "px)";
-        sq.style.opacity = 1;
-      });
-      document.addEventListener("mouseleave", function () {
-        sq.style.opacity = 0;
-      });
-      var CLICKABLE =
-        'a, button, [role="button"], .thumbs figure, summary, label';
-      document.addEventListener("mouseover", function (e) {
-        sq.classList.toggle(
-          "is-link",
-          !!(e.target.closest && e.target.closest(CLICKABLE)),
-        );
-      });
-    })();
-  </script>
   <body>
     <!-- WELCOME POPUP -->
     <div
@@ -93,9 +57,22 @@
     <div class="page">
       <!-- HERO -->
       <header class="grid hero">
-        <div class="name">Lia Grigorian——</div>
-        <p class="bio"><span class="ind">Working across branding identity, typography, print and packaging.</span><br>Cultivating emotion with a compelling vision at its core and design as its channel. In an ongoing process of collecting and creating.<br><span class="ind">Indefinitely.</span></p>
-<p class="now"><span class="ind">Currently</span> Working in Fashion and Beauty, coming home to Palo Santo<br><span class="ind">while listening to</span> <a class="u" href="YOUR-SPOTIFY-LINK">A Perfect Day by Patches+</a></p>
+        <div class="name">Lia Grigorian—</div>
+        <div class="loc">Vancouver, (CA)</div>
+        <p class="bio">
+          <span class="ind"
+            >Working across branding identity, typography, print and
+            packaging.</span
+          ><br />Cultivating emotion with a compelling vision at its core and
+          design as its channel. In an ongoing process of collecting and
+          creating.<br /><span class="ind">Indefinitely.</span>
+        </p>
+        <p class="now">
+          <span class="ind">Currently</span> Working in Fashion and Beauty,
+          coming home to Palo Santo<br /><span class="ind"
+            >while listening to</span
+          >
+          <a class="u" href="YOUR-SPOTIFY-LINK">A Perfect Day by Patches+</a>
         </p>
         <a class="more u" href="about.html">More about Lia</a>
 
@@ -142,6 +119,12 @@
           >
         </h2>
 
+        <p class="legend">
+          <span>(BR) – Branding</span>
+          <span>(ED) – Editorial</span>
+          <span>(TP) – Type Design</span>
+        </p>
+
         <p class="grid tail"><span>And more yet to come...</span></p>
       </section>
 
@@ -156,50 +139,41 @@
           <div class="grid thumbs" id="thumbs">
             <figure>
               <img alt="" />
-              <figcaption>(fig. 01)</figcaption>
+              <figcaption>fig. 01</figcaption>
             </figure>
             <figure>
               <img alt="" />
-              <figcaption>(fig. 02)</figcaption>
+              <figcaption>fig. 02</figcaption>
             </figure>
             <figure>
               <img alt="" />
-              <figcaption>(fig. 03)</figcaption>
+              <figcaption>fig. 03</figcaption>
             </figure>
             <figure>
               <img alt="" />
-              <figcaption>(fig. 04)</figcaption>
+              <figcaption>fig. 04</figcaption>
             </figure>
             <figure>
               <img alt="" />
-              <figcaption>(fig. 05)</figcaption>
+              <figcaption>fig. 05</figcaption>
             </figure>
             <figure>
               <img alt="" />
-              <figcaption>(fig. 06)</figcaption>
+              <figcaption>fig. 06</figcaption>
             </figure>
             <figure>
               <img alt="" />
-              <figcaption>(fig. 07)</figcaption>
+              <figcaption>fig. 07</figcaption>
             </figure>
             <figure>
               <img alt="" />
-              <figcaption>(fig. 08)</figcaption>
+              <figcaption>fig. 08</figcaption>
             </figure>
           </div>
           <img class="archive-big" id="archiveBig" alt="" />
         </div>
 
         <div class="grid info" id="archInfo">
-          <div class="links">
-            <a class="u" href="about.html">About Lia</a>
-            <a class="u" href="https://www.are.na/in2-findit">My Are.na</a>
-            <a
-              class="u"
-              href="https://open.spotify.com/playlist/03uFIORbFz04k3BNCRb2rf?si=273ad5f7dced4b23"
-              >Playlist</a
-            >
-          </div>
           <em class="k1"></em><span class="v1">Spring 2025 — Fall 2026</span>
           <p class="v-p">
             Captured memories, digital inpiration that brings back warm and
@@ -210,13 +184,42 @@
       </section>
 
       <!-- CONTACT -->
-      <footer class="contact">
-        <a href="https://www.instagram.com/in2findit/">in.@in2findit</a>
-        <a href="mailto:e.lialia241202@gmail.com">e.lialia241202@gmail.com</a>
-        <a class="r" href="https://www.linkedin.com/in/liagrigorian/"
-          >li.@liagrigorian</a
-        >
+      <footer class="contact grid">
+        <div class="c-main">
+          <a href="mailto:e.lialia241202@gmail.com">e.lialia241202@gmail.com</a>
+          <a href="tel:+12365015849">m. +1 236 501 5849</a>
+          <a href="https://www.linkedin.com/in/liagrigorian/"
+            >lin. @liagrigorian</a
+          >
+        </div>
+        <div class="c-links">
+          <a class="u" href="about.html">About Lia</a>
+          <a class="u" href="https://www.are.na/in2-findit">My Are.na</a>
+          <a
+            class="u"
+            href="https://open.spotify.com/playlist/03uFIORbFz04k3BNCRb2rf?si=273ad5f7dced4b23"
+            >Playlist</a
+          >
+        </div>
+        <p class="c-credit">Font: Instrument Serif and Indivisible</p>
       </footer>
+    </div>
+
+    <!-- PHONE VIEWER (opens when you tap an archive image) -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <div class="lb-top">
+        <span id="lbCount"></span>
+        <button class="lb-close" id="lbClose" type="button">Close</button>
+      </div>
+      <div class="lb-stage"><img id="lbImg" alt="" /></div>
+      <div class="lb-nav">
+        <button id="lbPrev" type="button" aria-label="Previous">←</button>
+        <button id="lbNext" type="button" aria-label="Next">→</button>
+      </div>
+      <div class="lb-cap">
+        <span class="lb-date" id="lbDate"></span>
+        <p class="lb-text" id="lbText"></p>
+      </div>
     </div>
 
     <img class="preview" id="preview" alt="" />
@@ -450,7 +453,7 @@
           const d = entry(i);
           fig.style.visibility = d ? "visible" : "hidden";
           fig.querySelector("figcaption").textContent =
-            "(fig. " + String(page * perPage() + i + 1).padStart(2, "0") + ")";
+            "fig. " + String(page * perPage() + i + 1).padStart(2, "0");
           setSrc(fig.querySelector("img"), d ? d.img : "");
         });
       }
@@ -477,6 +480,77 @@
       document.getElementById("thumbs").addEventListener("mouseleave", () => {
         big.classList.remove("on");
         showInfo(ARCH_DEFAULT);
+      });
+
+      /* ===== 3b. PHONE VIEWER: tap an image to open it big, arrows for next / previous ===== */
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      let lbIndex = 0;
+      const lbMode = () =>
+        matchMedia("(hover:none)").matches || innerWidth <= 720;
+
+      function renderLb() {
+        const d = archive[lbIndex];
+        setSrc(lbImg, d.img);
+        document.getElementById("lbCount").textContent =
+          "(" +
+          String(lbIndex + 1).padStart(2, "0") +
+          " / " +
+          String(archive.length).padStart(2, "0") +
+          ")";
+        document.getElementById("lbDate").textContent = d.date;
+        document.getElementById("lbText").textContent = d.text;
+      }
+      function openLb(i) {
+        lbIndex = i;
+        renderLb();
+        lb.classList.add("on");
+        lb.setAttribute("aria-hidden", "false");
+        document.documentElement.classList.add("lb-open");
+      }
+      function closeLb() {
+        lb.classList.remove("on");
+        lb.setAttribute("aria-hidden", "true");
+        document.documentElement.classList.remove("lb-open");
+      }
+      const stepLb = (n) => {
+        lbIndex = (lbIndex + n + archive.length) % archive.length;
+        renderLb();
+      };
+
+      figs.forEach((fig, i) => {
+        fig.addEventListener("click", () => {
+          if (!lbMode() || !entry(i)) return;
+          openLb(page * perPage() + i);
+        });
+      });
+      document.getElementById("lbClose").addEventListener("click", closeLb);
+      document
+        .getElementById("lbPrev")
+        .addEventListener("click", () => stepLb(-1));
+      document
+        .getElementById("lbNext")
+        .addEventListener("click", () => stepLb(1));
+      document.addEventListener("keydown", (e) => {
+        if (!lb.classList.contains("on")) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft") stepLb(-1);
+        if (e.key === "ArrowRight") stepLb(1);
+      });
+      /* swipe left / right */
+      let touchX = null;
+      lb.addEventListener(
+        "touchstart",
+        (e) => {
+          touchX = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      lb.addEventListener("touchend", (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1);
+        touchX = null;
       });
 
       /* ===== 4. WELCOME POPUP ===== */
@@ -550,11 +624,12 @@
           requestAnimationFrame(tick);
         })(0);
       }
-      /* keep the slashes still on hover: each link keeps the width of its widest version (normal or italic) */
+      /* keep the row still on hover: each link keeps the width of its widest version (upright or italic) */
       function lockWorksWidths() {
         document.querySelectorAll(".works a").forEach((a) => {
           a.style.display = "inline-block";
           a.style.minWidth = "0";
+          a.style.fontStyle = "normal";
           const w1 = a.getBoundingClientRect().width;
           a.style.fontStyle = "italic";
           const w2 = a.getBoundingClientRect().width;
