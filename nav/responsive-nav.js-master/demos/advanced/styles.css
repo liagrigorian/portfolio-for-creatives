@@ -569,7 +569,7 @@ html.welcome-on .cursor-letter {
 }
 @media (max-width: 720px) {
   :root {
-    --thumb-cols: 4;
+    --thumb-cols: 2;
     --big: clamp(28px, 7.8vw, 44px);
     --contact: clamp(26px, 8.4vw, 42px);
   }
@@ -617,7 +617,13 @@ html.welcome-on .cursor-letter {
   .tail {
     margin-top: 60px;
   }
-  .thumbs figure:nth-child(n + 5) {
+  .thumbs {
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ); /* phone: 2 archive images at a time */
+  }
+  .thumbs figure:nth-child(n + 3) {
     display: none;
   }
   .archive-big {
@@ -776,8 +782,10 @@ button *,
   .legend {
     display: block; /* phones: one under the other */
   }
-  .legend span {
+  .legend span,
+  .legend span:nth-child(3) {
     display: block;
+    justify-self: auto;
   }
   .works .item {
     white-space: normal;
@@ -822,35 +830,25 @@ a.more {
   font-family: "Instrument Serif", "Times New Roman", Times, serif;
   line-height: 1.1;
 }
+
 /* ===== PHONE TWEAKS (only under 720px) ===== */
 @media (max-width: 720px) {
-  /* name, Vancouver, bio, "now" text: 14px -> 16px */
   body {
     font-size: 16px;
   }
-
-  /* archive captions match the text above */
   .thumbs figcaption {
     font-size: 16px;
   }
-
-  /* SELECT WORK / ARCHIVE headings: 18px -> 15px */
   .sec-head {
     font-size: 15px;
   }
-
-  /* project names bigger */
   .works {
     font-size: clamp(46px, 12vw, 64px);
   }
-
-  /* About Lia / Are.na / Playlist / Font credit: 13px -> 11px */
   .c-links,
   .c-credit {
     font-size: 11px;
   }
-
-  /* image viewer: smaller counter + Close, smaller arrows */
   .lb-top {
     font-size: 15px;
   }
