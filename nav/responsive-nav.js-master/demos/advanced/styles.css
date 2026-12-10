@@ -852,8 +852,8 @@ a.more {
   .sec-head {
     font-size: 15px;
   }
-  .works {
-    font-size: clamp(34px, 10vw, 46px);
+  .works 
+    font-size: clamp(38px, 11vw, 50px);
     line-height: 0.95;
   }
   .works sup {
