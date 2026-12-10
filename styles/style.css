@@ -822,3 +822,39 @@ a.more {
   font-family: "Instrument Serif", "Times New Roman", Times, serif;
   line-height: 1.1;
 }
+/* ===== PHONE TWEAKS (only under 720px) ===== */
+@media (max-width: 720px) {
+  /* name, Vancouver, bio, "now" text: 14px -> 16px */
+  body {
+    font-size: 16px;
+  }
+
+  /* archive captions match the text above */
+  .thumbs figcaption {
+    font-size: 16px;
+  }
+
+  /* SELECT WORK / ARCHIVE headings: 18px -> 15px */
+  .sec-head {
+    font-size: 15px;
+  }
+
+  /* project names bigger */
+  .works {
+    font-size: clamp(46px, 12vw, 64px);
+  }
+
+  /* About Lia / Are.na / Playlist / Font credit: 13px -> 11px */
+  .c-links,
+  .c-credit {
+    font-size: 11px;
+  }
+
+  /* image viewer: smaller counter + Close, smaller arrows */
+  .lb-top {
+    font-size: 15px;
+  }
+  .lb-nav {
+    font-size: 26px;
+  }
+}
