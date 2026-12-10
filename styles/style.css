@@ -841,8 +841,7 @@ a.more {
   line-height: 1.1;
 }
 
-/* ===== PHONE TWEAKS (only under 720px) ===== */
-@media (max-width: 720px) {
+* ===== PHONE TWEAKS (only under 720px) ===== */ @media (max-width: 720px) {
   body {
     font-size: 16px;
   }
@@ -857,10 +856,12 @@ a.more {
     line-height: 0.95;
   }
   .works sup {
-    font-size: 13px;
+    font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+    font-size: 11px;
   }
   .legend {
-    font-size: 14px;
+    font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+    font-size: 12px;
     line-height: 1.25;
   }
   .c-links,

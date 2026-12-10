@@ -856,11 +856,13 @@ a.more {
     font-size: clamp(38px, 11vw, 50px);
     line-height: 0.95;
   }
-  .works sup {
-    font-size: 13px;
+    .works sup {
+    font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+    font-size: 11px;
   }
   .legend {
-    font-size: 14px;
+    font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+    font-size: 12px;
     line-height: 1.25;
   }
   .c-links,
@@ -873,7 +875,6 @@ a.more {
   .lb-nav {
     font-size: 26px;
   }
-}
 
 /* phones + small windows: long titles wrap, and (year + category) stays glued to the last word */
 @media (max-width: 900px) {
