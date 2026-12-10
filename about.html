@@ -3,7 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>About · Lia Grigorian</title>
+    <title>Lia Grigorian – About the Designer</title>
+    <meta
+      name="description"
+      content="A Branding and Visual Designer driven by a thoughtful and concept-driver approach, bringing curiosity and attention to detail to create meaningful and impactful visual solutions."
+    />
     <link rel="icon" href="assets/temp/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles/style.css" />
     <style>
@@ -21,22 +25,41 @@
         grid-row: 1;
         padding-top: 16px;
       }
-      .a-name a {
-        text-decoration: none;
+      .a-name {
         white-space: nowrap;
       }
-      .a-name a:hover {
-        font-style: italic;
+      /* one spacing value for everything: change --sp to move all gaps together */
+      .about {
+        --sp: 40px;
+        line-height: normal;
       }
       .a-role,
-      .a-where {
-        margin-top: 28px;
+      .a-block {
+        margin-top: var(--sp);
         max-width: 11em;
+        line-height: normal;
+      }
+      .a-block .cap {
+        display: block;
+      }
+      /* caps labels: Indivisible regular */
+      .cap {
+        font-family: "Indivisible", Arial, sans-serif;
+        text-transform: uppercase;
+        font-size: 0.9em;
+        line-height: normal;
+      }
+      .a-left a,
+      .a-links a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
       }
       .a-photo {
         grid-column: 2/4;
         grid-row: 1;
         height: clamp(200px, 26vw, 360px);
+        background: var(--grey);
+        object-fit: cover;
       }
       .a-text {
         grid-column: 4/6;
@@ -48,34 +71,59 @@
       }
       .a-text p {
         font-size: clamp(20px, 1.55vw, 30px);
-        line-height: 1.25;
+        line-height: normal;
       }
       .a-text p + p {
-        margin-top: 1em;
+        margin-top: 1.5em;
       }
       .a-facts {
         grid-column: 7/8;
         grid-row: 1;
         padding-top: 16px;
+        line-height: normal;
       }
-      .a-facts p + p {
-        margin-top: 0;
+      .a-facts .cap {
+        display: block;
+        margin-bottom: 14px;
+      }
+      .a-facts .cap:not(:first-child) {
+        margin-top: var(--sp);
+      }
+      .a-facts p {
+        max-width: 11em;
       }
       .a-links {
         grid-column: 8/9;
         grid-row: 1;
         padding-top: 16px;
-        margin-left: 3vw;
+        margin-left: 1vw;
+        line-height: normal;
       }
-      .a-links a {
+      .a-links .cap {
         display: block;
-        text-decoration: underline;
+        margin-bottom: 14px;
       }
-      .a-links a:hover {
+      /* link labels (Contact –, CV – ...): Indivisible, normal case */
+      .a-links .lbl {
+        font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+        font-size: 0.9em;
+      }
+      .a-links p {
+        white-space: nowrap;
+      }
+      .a-links em {
         font-style: italic;
       }
+      .a-links a:hover {
+        font-style: normal;
+      }
       .a-links .gap {
-        height: 1.6em;
+        height: var(--sp);
+      }
+      /* same line spacing in both columns so the rows line up */
+      .a-facts p,
+      .a-links p {
+        line-height: 1.3;
       }
       .a-back {
         grid-column: 1/3;
@@ -83,65 +131,110 @@
         align-self: end;
         padding-bottom: 0;
         font-size: 13px;
-        text-decoration: none;
-      }
-      .a-back:hover,
-      .a-explore:hover {
         font-style: italic;
-      }
-      .a-explore {
-        grid-column: 8/9;
-        grid-row: 1;
-        align-self: end;
-        margin-left: 3vw;
-        font-size: 13px;
         text-decoration: none;
+      }
+      .a-back:hover {
+        font-style: normal;
       }
 
+      /* ===== PHONE / SMALL WINDOW: everything keeps its layout and just shrinks ===== */
       @media (max-width: 720px) {
-        .a-left {
-          grid-column: 1/-1;
+        .about {
+          --sp: 28px;
+          font-size: clamp(
+            11px,
+            3.1vw,
+            13px
+          ); /* small text scales with the screen */
+          min-height: 0;
+          grid-template-rows: repeat(4, auto) 1fr auto;
+          padding-bottom: 16px;
         }
+        .a-left {
+          display: contents;
+        }
+        .a-name {
+          grid-column: 1/-1;
+          grid-row: 1;
+          padding-top: 16px;
+        }
+        .a-role {
+          grid-column: 1/4;
+          grid-row: 2;
+          margin-top: 28px;
+        }
+        .a-side {
+          grid-column: 3/5;
+          grid-row: 2;
+          margin-top: 28px;
+          padding-left: 40%;
+        }
+        .a-side .a-block:first-child {
+          margin-top: 0;
+        }
+        .a-side .a-block {
+          max-width: none;
+        }
+        /* the photo: same shape always (width : height stays 163 : 197), only the size changes */
         .a-photo {
           grid-column: 1/-1;
-          grid-row: 2;
-          margin: 36px 0 0;
-          height: clamp(200px, 55vw, 300px);
-        }
-        .a-links {
-          margin-left: 0;
+          grid-row: 3;
+          width: 35%;
+          height: auto;
+          aspect-ratio: 163 / 197;
+          margin: 56px 0 0;
         }
         .a-text {
           grid-column: 1/-1;
           grid-row: 3;
-          margin: 32px 0 0;
+          margin: 65px 0 0 29%;
+          padding-top: 0;
         }
         .a-text p {
-          font-size: 20px;
+          font-size: clamp(14px, 4.2vw, 18px);
         }
         .a-facts {
-          grid-column: 1/3;
+          display: contents;
+        }
+        .a-facts .cap,
+        .a-facts p {
+          max-width: none;
+        }
+        .a-facts .cap {
           grid-row: 4;
-          margin-top: 40px;
-          padding-top: 0;
+          margin: 56px 0 0;
+        }
+        .a-facts .cap:not(:first-child) {
+          margin-top: 56px;
+        }
+        .a-facts p {
+          grid-row: 5;
+          margin-top: 14px;
+        }
+        .a-facts .cap:nth-child(1),
+        .a-facts p:nth-child(2) {
+          grid-column: 1/2;
+        }
+        .a-facts .cap:nth-child(3),
+        .a-facts p:nth-child(4) {
+          grid-column: 2/4;
+          width: 85%; /* stops before the LINKS column, text wraps instead of touching it */
         }
         .a-links {
           grid-column: 3/5;
-          grid-row: 4;
-          margin-top: 40px;
-          padding-top: 0;
+          grid-row: 4/6;
+          margin: 56px 0 0;
+          padding: 0 0 0 40%;
+        }
+        .a-links .gap {
+          height: 1.2em;
         }
         .a-back {
-          grid-row: 5;
-          margin-top: 60px;
-        }
-        .a-explore {
-          grid-column: 2/5;
-          grid-row: 5;
+          grid-column: 1/3;
+          grid-row: 6;
+          margin-top: 24px;
           align-self: end;
-          justify-self: end;
-          text-align: right;
-          margin: 60px 0 0;
         }
       }
     </style>
@@ -150,19 +243,23 @@
     <div class="page">
       <main class="grid about">
         <div class="a-left">
-          <div class="a-name">Lia Grigorian——</div>
-          <p class="a-role">Brand, Editorial and Graphic Designer</p>
-          <p class="a-where">
-            Currently at
-            <a
-              class="u"
-              href="https://www.ideaschoolofdesign.com/about-idea-school-of-design"
-              >IDEA School of Design</a
-            >
-            in Vancouver, Canada
+          <div class="a-name">Lia Grigorian—</div>
+          <p class="a-role">
+            is a <em>Brand, Editorial</em> and <em>Graphic Designer.</em>
           </p>
-          <p class="a-where">Open to</p>
-          <p class="a-opento">Design and Brand Creative Roles</p>
+          <div class="a-side">
+            <div class="a-block">
+              <span class="cap">Currently at</span>
+              <a
+                href="https://www.ideaschoolofdesign.com/about-idea-school-of-design"
+                >IDEA School Of Design.</a
+              >
+            </div>
+            <div class="a-block">
+              <span class="cap">Open to</span>
+              Design and Brand Creative Roles.
+            </div>
+          </div>
         </div>
 
         <!-- your photo: put the path in ABOUT_PHOTO in the script below -->
@@ -170,45 +267,68 @@
 
         <div class="a-text">
           <p>
-            I believe that to be moved is to be changed, and by that I stand. I
-            evolve daily. I see beauty in the little things that stay with you,
-            the beauty in something someone made without even realizing it,
-            searching for something that makes me feel. I show a lot of
-            appreciation to simplicity. It provides me with the sense of
-            security and calm, things that keep me going.
+            Being curious about the ways of expression and design, I’d like to
+            share my skills with the world. I'm drawn to intriguing concepts and
+            unconventional ideas. The worlds of fashion and beauty excite me,
+            especially when they collide with design. I'm empathetic and
+            attentive to feelings and the senses, and I try to translate that
+            awareness into my work. Creativity is certainly inseparable from
+            human experience; art without feeling loses its purpose.
           </p>
           <p>
-            The worlds of fashion and beauty make me feel both at peace and
-            excited, especially when they collide with design. Sometimes design
-            is the only way to express something one doesn't quite have the
-            words for. And when I travel, I'm fascinated by how differently we
-            see and express the world, and how much of that expression happens
-            without us even noticing. At time, all of that comes together in a
-            playlist. My favourite kind of moodboard is one I can listen to.
+            I believe that to be moved is to be changed, and by that I stand. I
+            evolve daily. I see beauty in the little things that stay with you,
+            the beauty in something someone made without even realizing it. I
+            show a lot of appreciation to simplicity. It provides me with the
+            sense of security and calm, things that keep me going. At times, all
+            of that comes together in a playlist. My favourite kind of moodboard
+            is one I can listen to.
           </p>
         </div>
 
         <div class="a-facts">
-          <p>INFJ</p>
-          <p>Diptyque Fleur De Peau</p>
-          <p>White Sage incense</p>
-          <p>Soft Winter</p>
+          <span class="cap">Specialties</span>
+          <p>Branding, Creative Direction, Research, Graphic Design.</p>
+          <span class="cap">Tools</span>
+          <p>
+            Adobe Illustrator, Adobe InDesign, Adobe Photoshop, After Effects.
+          </p>
         </div>
 
         <a class="a-back" href="index.html">Back to Main?</a>
-        <a class="a-explore" href="works.html">Or explore my works?</a>
 
         <nav class="a-links">
-          <a href="https://www.instagram.com/in2findit/">Instagram</a>
-          <a href="mailto:e.lialia241202@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/in/liagrigorian/">LinkedIn</a>
-          <a href="#">CV</a>
+          <span class="cap">Links</span>
+          <p>
+            <span class="lbl">Contact –</span>
+            <em><a href="mailto:e.lialia241202@gmail.com">Email</a></em>
+          </p>
+          <p>
+            <span class="lbl">CV –</span>
+            <em><a href="#">Download</a></em>
+          </p>
+          <p>
+            <span class="lbl">Connect –</span>
+            <em
+              ><a href="https://www.linkedin.com/in/liagrigorian/"
+                >LinkedIn</a
+              ></em
+            >
+          </p>
           <div class="gap"></div>
-          <a href="https://www.are.na/in2-findit">Are.na</a>
-          <a
-            href="https://open.spotify.com/playlist/03uFIORbFz04k3BNCRb2rf?si=273ad5f7dced4b23"
-            >Playlist</a
-          >
+          <p>
+            <span class="lbl">Inspo –</span>
+            <em><a href="https://www.are.na/in2-findit">Are.na</a></em>
+          </p>
+          <p>
+            <span class="lbl">Playlist –</span>
+            <em
+              ><a
+                href="https://open.spotify.com/playlist/03uFIORbFz04k3BNCRb2rf?si=273ad5f7dced4b23"
+                >Spotify</a
+              ></em
+            >
+          </p>
         </nav>
       </main>
     </div>
@@ -290,6 +410,61 @@
           requestAnimationFrame(tick);
         })(0);
       }
+    </script>
+    <script>
+      /* line up the second group: TOOLS (left column) and Inspo – Are.na (right column)
+         sit on the same baseline, whatever the window width or font weight */
+      (function () {
+        const gap = document.querySelector(".a-links .gap");
+        const tools = document.querySelector(".a-facts .cap:not(:first-child)");
+        if (!gap || !tools) return;
+        const target = gap.nextElementSibling;
+        const baseline = (el) => {
+          const m = document.createElement("span");
+          m.style.cssText =
+            "display:inline-block;width:0;height:0;vertical-align:baseline";
+          el.insertBefore(m, el.firstChild);
+          const y = m.getBoundingClientRect().bottom + scrollY;
+          m.remove();
+          return y;
+        };
+        function align() {
+          gap.style.height = "";
+          if (innerWidth <= 720) return;
+          const diff = baseline(tools) - baseline(target);
+          if (Math.abs(diff) > 0.2)
+            gap.style.height = gap.getBoundingClientRect().height + diff + "px";
+        }
+        align();
+        addEventListener("resize", align);
+        addEventListener("load", align);
+        if (document.fonts && document.fonts.ready)
+          document.fonts.ready.then(align);
+      })();
+    </script>
+    <script>
+      /* preload the pages you can go to, so they open instantly (smooth page change) */
+      (function () {
+        const done = new Set();
+        const pf = (href) => {
+          if (!href || done.has(href)) return;
+          done.add(href);
+          const l = document.createElement("link");
+          l.rel = "prefetch";
+          l.href = href;
+          document.head.appendChild(l);
+        };
+        const links = [...document.querySelectorAll("a[href]")].filter((a) => {
+          const h = a.getAttribute("href");
+          return h && /\.html$/.test(h) && !/^https?:/.test(h);
+        });
+        const run = () => links.forEach((a) => pf(a.getAttribute("href")));
+        if ("requestIdleCallback" in window) requestIdleCallback(run);
+        else setTimeout(run, 800);
+        links.forEach((a) =>
+          a.addEventListener("pointerenter", () => pf(a.getAttribute("href"))),
+        );
+      })();
     </script>
   </body>
 </html>

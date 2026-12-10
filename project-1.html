@@ -1,152 +1,202 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <title>Lia Grigorian – NOJI, A Truffle House Branding</title>
+    <meta
+      name="description"
+      content="Branding, Menu and Packaging designed for a fictional Japanese Truffle House - NOJI - based in Tokyo, Japan, done by Lia Grigorian. It features logo design, menu spreads, truffle seasoning jar design, and business cards."
+    />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Library · Lia Grigorian</title>
     <link rel="stylesheet" href="styles/style.css" />
     <style>
       /* ===================== PROJECT PAGE ===================== */
+      :root {
+        --img-gap: 28px; /* space between images (and their captions) */
+      }
       .page {
         padding: 0 var(--pad);
       }
       .project {
         display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        column-gap: var(--gap);
+        /* narrow text column on the left (about 20% of the screen), images get the rest */
+        grid-template-columns: clamp(240px, 20vw, 360px) 1fr;
+        column-gap: 0;
         align-items: start;
+        line-height: normal;
       }
 
       /* LEFT: stays fixed while the images scroll */
       .p-left {
-        grid-column: 1/4;
+        grid-column: 1;
         position: sticky;
         top: 0;
         height: 100vh;
         display: flex;
         flex-direction: column;
-        padding: 16px 0 20px;
+        padding: 16px 0 120px; /* room at the bottom for Previous / Next and "Back to Main?" */
+        overflow-y: auto;
+        scrollbar-width: none;
       }
-      .p-name a {
-        text-decoration: none;
+      .p-left::-webkit-scrollbar {
+        display: none;
+      }
+      .p-name {
         white-space: nowrap;
       }
-      .p-name a:hover {
-        font-style: italic;
-      }
       .p-main {
-        margin-top: clamp(70px, 14vh, 150px);
+        margin-top: clamp(28px, 6vh, 60px);
+        padding-bottom: clamp(
+          36px,
+          7vh,
+          64px
+        ); /* always keeps space above Previous / Next */
       }
       .p-title {
         font-weight: 400;
         font-size: clamp(26px, 2.1vw, 34px);
-        line-height: 1.1;
+        line-height: normal;
       }
-      .p-sub {
-        font-size: 14px;
-        line-height: 1.2;
+      .p-sub,
+      .p-spec .cap {
+        font-family: "Indivisible", Arial, sans-serif;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.02em;
         margin-top: 3px;
       }
-      .p-meta {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        column-gap: var(--gap);
-        margin-top: clamp(28px, 5vh, 52px);
-        font-size: 14px;
-      }
-      .p-meta .m2 {
-        grid-column: 2/4;
-      }
-      .p-text {
-        margin-top: clamp(26px, 4.5vh, 48px);
-        font-size: 14px;
-        line-height: 1.3;
-      }
-
-      .p-other {
-        margin-top: auto;
-      }
-      .p-other .labels {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        column-gap: var(--gap);
-        font-style: italic;
-      }
-      .p-other .labels .l2 {
-        grid-column: 2/4;
-      }
-      .p-list {
-        list-style: none;
-        margin-top: clamp(28px, 6vh, 60px);
-        font-size: clamp(16px, 1.3vw, 20px);
-        line-height: 1.3;
-      }
-      .p-list li {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .p-list a {
-        text-decoration: none;
-      }
-      .p-list a:hover {
-        text-decoration: underline;
-        text-decoration-thickness: 0.06em;
-        text-underline-offset: 0.12em;
-      }
-      .p-list em {
-        white-space: nowrap;
-      }
-
-      /* RIGHT: images, flush to the top and right edge */
-      .p-gallery {
-        grid-column: 4/9;
-        margin-right: calc(var(--pad) * -1);
+      .p-meta,
+      .p-spec {
         display: grid;
         grid-template-columns: 1fr 1fr;
+        column-gap: var(--gap);
+        font-size: 14px;
+      }
+      .p-meta {
+        margin-top: clamp(28px, 5vh, 52px);
+      }
+      .p-text {
+        margin-top: clamp(22px, 4vh, 40px);
+        font-size: 14px;
+        line-height: normal;
+        white-space: pre-line; /* lets \n\n in the text make paragraphs */
+      }
+      .p-specs {
+        margin-top: clamp(26px, 5vh, 52px);
+      }
+      .p-spec + .p-spec {
+        margin-top: 10px;
+      }
+      #pTeam a {
+        display: block;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+      #pTeam a:hover {
+        font-style: italic;
+      }
+
+      /* previous / next project */
+      .p-pn {
+        /* fixed spot: same place on every project, a bit above "Back to Main?" */
+        position: fixed;
+        left: var(--pad);
+        bottom: 76px;
+        width: clamp(240px, 20vw, 360px);
+        z-index: 5;
+        display: flex;
+        justify-content: space-between;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .p-pn a {
+        display: inline-flex;
+        align-items: center;
         gap: 8px;
+        text-decoration: none;
+      }
+      .p-pn a:hover {
+        font-style: normal;
+      }
+      .p-pn svg {
+        width: 8px;
+        height: 14px;
+        stroke: currentColor;
+        stroke-width: 1;
+        fill: none;
+      }
+      /* "Back to Main?" stays in the bottom left corner while you scroll */
+      .p-back {
+        position: fixed;
+        left: var(--pad);
+        bottom: 16px;
+        z-index: 5;
+        font-size: 13px;
+        font-style: italic;
+        text-decoration: none;
+      }
+      .p-back:hover {
+        font-style: normal;
+      }
+
+      /* "About Lia?" stays in the bottom right corner while you scroll */
+      .p-about {
+        position: fixed;
+        right: var(--pad);
+        bottom: 16px;
+        z-index: 5;
+        font-size: 13px;
+        font-style: italic;
+        text-decoration: none;
+        mix-blend-mode: difference;
+        color: #eee5d0;
+      }
+      .p-about:hover {
+        font-style: normal;
+      }
+
+      /* RIGHT: images, flush to the top and right edge. No fade, no movement. */
+      .p-gallery {
+        grid-column: 2;
+        margin-right: calc(var(--pad) * -1);
+        margin-left: clamp(
+          20px,
+          3vw,
+          48px
+        ); /* space between the text and the images */
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--img-gap);
+        padding-bottom: var(--img-gap);
       }
       .p-gallery figure {
         grid-column: span 1;
         margin: 0;
-        aspect-ratio: var(--r);
       }
       .p-gallery figure.wide {
         grid-column: 1/3;
+      }
+      .p-gallery .ph {
+        aspect-ratio: var(--r);
+        background: var(--grey);
       }
       .p-gallery img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
-        background: var(--grey);
-        transform: scale(0.86);
-        opacity: 0;
-        will-change: transform, opacity;
       }
-
-      /* BOTTOM: only shows once you've scrolled all the way down */
-      .p-foot {
-        display: grid;
-        grid-template-columns: repeat(8, 1fr);
-        column-gap: var(--gap);
-        padding: 16px 0;
+      .p-gallery figcaption {
+        margin-top: 8px;
         font-size: 13px;
-      }
-      .p-foot a {
-        text-decoration: none;
-      }
-      .p-foot a:hover {
-        font-style: italic;
-      }
-      .p-foot .back {
-        grid-column: 1/3;
-      }
-      .p-foot .about {
-        grid-column: 8/9;
+        line-height: normal;
       }
 
       @media (max-width: 720px) {
+        :root {
+          --img-gap: 20px;
+        }
         .project {
           display: flex;
           flex-direction: column;
@@ -166,33 +216,32 @@
         .p-gallery {
           order: 3;
           margin: 32px calc(var(--pad) * -1) 0;
-          gap: 2px;
+          padding-bottom: 0;
         }
-        .p-gallery figure {
+        .p-gallery .ph {
           aspect-ratio: var(--rm, var(--r));
         }
-        .p-other {
+        .p-gallery figcaption {
+          padding: 0 var(--pad);
+        }
+        .p-pn {
           order: 4;
+          position: static;
+          width: auto;
           margin-top: 48px;
         }
-        .p-foot {
+        .p-back {
+          order: 5;
+          position: static;
           margin-top: 40px;
         }
-        .p-foot .back {
-          grid-column: 1/3;
-        }
-        .p-foot {
-          grid-template-columns: repeat(4, 1fr);
-        }
-        .p-foot .about {
-          grid-column: 3/5;
-          justify-self: end;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .p-gallery img {
-          opacity: 1;
-          transform: none;
+        .p-about {
+          order: 6;
+          position: static;
+          align-self: flex-end;
+          margin: -1.2em 0 16px;
+          mix-blend-mode: normal;
+          color: inherit;
         }
       }
     </style>
@@ -201,41 +250,43 @@
     <div class="page">
       <main class="project">
         <div class="p-left">
-          <div class="p-name"><a href="index.html">Lia Grigorian——</a></div>
+          <div class="p-name">Lia Grigorian—</div>
 
           <div class="p-main">
             <h1 class="p-title" id="pTitle"></h1>
             <p class="p-sub" id="pSub"></p>
             <div class="p-meta">
-              <span id="pYear"></span><span class="m2" id="pDetails"></span>
+              <span id="pYear"></span><span id="pDetails"></span>
             </div>
             <p class="p-text" id="pText"></p>
+            <div class="p-specs">
+              <div class="p-spec">
+                <span class="cap">Tools</span><span id="pTools"></span>
+              </div>
+              <div class="p-spec">
+                <span class="cap">Time</span><span id="pTime"></span>
+              </div>
+              <div class="p-spec" id="teamRow">
+                <span class="cap">Research Team</span><span id="pTeam"></span>
+              </div>
+            </div>
           </div>
 
-          <div class="p-other">
-            <div class="labels">
-              <span>OTHER</span><span class="l2">WORKS</span>
-            </div>
-            <ul class="p-list">
-              <li><a href="project-3.html">(1) NOJI</a><em>Branding</em></li>
-              <li>
-                <a href="project-1.html">(2) The Library</a><em>Editorial</em>
-              </li>
-              <li>
-                <a href="project-4.html">(3) Capstone</a><em>Editorial</em>
-              </li>
-              <li><a href="#">(4) Another Project</a><em>Editorial</em></li>
-            </ul>
+          <div class="p-pn" id="pn">
+            <a id="pPrev" href="#"
+              ><svg viewBox="0 0 8 14"><path d="M7 1 1 7l6 6" /></svg
+              >Previous</a
+            >
+            <a id="pNext" href="#"
+              >Next<svg viewBox="0 0 8 14"><path d="M1 1l6 6-6 6" /></svg
+            ></a>
           </div>
+          <a class="p-back" href="index.html">Back to Main?</a>
         </div>
 
         <div class="p-gallery" id="gallery"></div>
+        <a class="p-about" href="about.html">About Lia?</a>
       </main>
-
-      <footer class="p-foot">
-        <a class="back" href="index.html">Back to Main?</a>
-        <a class="about" href="about.html">Or about Lia?</a>
-      </footer>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -248,31 +299,76 @@
          size: "wide" = full width, "half" = half width (two halves sit side by side)
          ratio: shape of the box on computer, width / height
          phone: shape of the box on a phone (optional)
+         caption: optional text under the image ("" = no caption)
          ===================================================== */
       const PROJECT = {
         title: "NOJI - Tokyo Truffle House",
         sub: "Brand Identity",
         year: "2025",
-        details:
-          "Brand Guidelines, Packaging Design (3), Menu Design, Business cards",
-        text: "野路 (Noji) translates to “a path through a field,” evoking a sense of exploration, nature, and quiet discovery — a philosophy that reflects the journey of discovering truffles. NOJI reimagines truffles as an ingredient for everyday discovery, making their distinctive flavour and appeal more approachable. Inspired by Japan's appreciation for craftsmanship, seasonal ingredients, and thoughtful design, the brand brings together culinary storytelling and curated experiences. Through its visual identity, packaging, and overall brand experience, NOJI encourages curiosity and makes exploring something unfamiliar feel inviting, accessible, and a little more extraordinary.",
+        details: "Packaging Design (3), Menu Design, Business cards",
+        text: "NOJI is a truffle brand inspired by Japanese craftsmanship, seasonal ingredients, and the beauty of everyday discovery. Its name, 野路 (Noji), translates to “a path through a field,” reflecting a philosophy of exploration and curiosity. The brand reimagines truffles as an approachable ingredient, making their distinctive flavour and appeal accessible to a wider audience.\n\n Through its visual identity, packaging, and brand experience, NOJI brings together culinary storytelling and thoughtful design to make discovering something unfamiliar feel inviting, accessible, and a little more extraordinary.",
+        tools: "Adobe Illustrator, Adobe InDesign.",
+        time: "3 weeks.",
+        /* research team: name + link. Replace each "#" with the person's link.
+           Delete the whole list (team: []) to hide this section. */
+        team: [],
         images: [
           {
-            img: "assets/temp/noji_project_image_1.png",
+            img: "assets/temp/LiaGrigorian_NOJI_menu_1.png",
             size: "wide",
-            ratio: 1.93,
+            ratio: 2.5,
             phone: 1.55,
+            caption: "",
           },
           {
-            img: "assets/temp/noji_project_image_2.png",
+            img: "assets/temp/LiaGrigorian_NOJI_menu_2.png",
             size: "wide",
-            ratio: 1.93,
+            ratio: 2.5,
             phone: 1.55,
+            caption: "",
           },
-          { img: "", size: "half", ratio: 0.96, phone: 0.75 },
-          { img: "", size: "wide", ratio: 1.59, phone: 1.27 },
+          {
+            img: "assets/temp/noji_jars.mov",
+            size: "wide",
+            ratio: 2.2,
+            phone: 1.55,
+            caption: "",
+          },
+          {
+            img: "assets/temp/LiaGrigorian_NOJI_bottles_1.png",
+            size: "half",
+            align: "center",
+            ratio: 0.7,
+            phone: 0.75,
+            caption: "",
+          },
+          {
+            img: "assets/temp/LiaGrigorian_NOJI_bottles_2.png",
+            size: "wide",
+            ratio: 2,
+            phone: 0.75,
+            caption: "",
+          },
+          {
+            img: "assets/temp/nojibusinesscards.mp4",
+            size: "wide",
+            ratio: 1.59,
+            phone: 1.27,
+            caption: "",
+          },
         ],
       };
+
+      /* ORDER of the projects for Previous / Next (same list on every project page).
+         Put the file names in the order you want. The last one loops to the first. */
+      const ORDER = [
+        "project-6.html",
+        "project-5.html",
+        "project-4.html",
+        "project-3.html",
+        "project-2.html",
+        "project-1.html",
+      ];
 
       const BLANK =
         "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
@@ -281,18 +377,81 @@
       document.getElementById("pYear").textContent = PROJECT.year;
       document.getElementById("pDetails").textContent = PROJECT.details;
       document.getElementById("pText").textContent = PROJECT.text;
+      document.getElementById("pTools").textContent = PROJECT.tools;
+      document.getElementById("pTime").textContent = PROJECT.time;
+
+      /* research team: one name per line, each one a link */
+      const teamEl = document.getElementById("pTeam");
+      if (PROJECT.team && PROJECT.team.length) {
+        PROJECT.team.forEach((m) => {
+          const a = document.createElement("a");
+          a.href = m.url || "#";
+          a.textContent = m.name;
+          a.target = "_blank";
+          a.rel = "noopener";
+          teamEl.appendChild(a);
+        });
+      } else {
+        document.getElementById("teamRow").style.display = "none";
+      }
       document.title = PROJECT.title + " · Lia Grigorian";
+
+      /* previous / next */
+      (function () {
+        const file = location.pathname.split("/").pop();
+        const i = ORDER.indexOf(file);
+        if (i < 0) {
+          document.getElementById("pn").style.display = "none";
+          return;
+        }
+        document.getElementById("pPrev").href =
+          ORDER[(i - 1 + ORDER.length) % ORDER.length];
+        document.getElementById("pNext").href = ORDER[(i + 1) % ORDER.length];
+        /* preload the neighbouring projects so the next page opens instantly */
+        [
+          ORDER[(i - 1 + ORDER.length) % ORDER.length],
+          ORDER[(i + 1) % ORDER.length],
+        ].forEach((h) => {
+          const l = document.createElement("link");
+          l.rel = "prefetch";
+          l.href = h;
+          document.head.appendChild(l);
+        });
+      })();
 
       const gallery = document.getElementById("gallery");
       PROJECT.images.forEach((p) => {
         const fig = document.createElement("figure");
         if (p.size === "wide") fig.className = "wide";
+        if (p.align === "center") fig.className = "center";
         fig.style.setProperty("--r", p.ratio);
         fig.style.setProperty("--rm", p.phone || p.ratio);
-        const im = document.createElement("img");
-        im.alt = PROJECT.title;
-        im.src = p.img || BLANK;
-        fig.appendChild(im);
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        let im;
+        if (/\.(mp4|webm|mov)$/i.test(p.img || "")) {
+          /* a video: plays by itself, silently, on a loop */
+          im = document.createElement("video");
+          im.src = p.img;
+          im.muted = true;
+          im.loop = true;
+          im.autoplay = true;
+          im.playsInline = true;
+          im.setAttribute("playsinline", "");
+          im.setAttribute("muted", "");
+          im.play && im.play().catch(() => {});
+        } else {
+          im = document.createElement("img");
+          im.alt = PROJECT.title;
+          im.src = p.img || BLANK;
+        }
+        ph.appendChild(im);
+        fig.appendChild(ph);
+        if (p.caption) {
+          const cap = document.createElement("figcaption");
+          cap.textContent = p.caption;
+          fig.appendChild(cap);
+        }
         gallery.appendChild(fig);
       });
 
@@ -307,31 +466,6 @@
           requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
-      }
-
-      /* ===== IMAGES POP IN SLOWLY AS YOU SCROLL =====
-         Each image grows from a little smaller and fades in as it rises into view. */
-      const POP_FROM = 0.86; // starting size (1 = full size). Lower = bigger pop
-      const POP_EASE = 0.07; // lower = slower, floatier
-      const POP_AT = 0.55; // how far up the screen an image gets before it's fully in
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const items = [...gallery.querySelectorAll("figure")].map((f) => ({
-          f,
-          img: f.firstChild,
-          cur: 0,
-        }));
-        (function loop() {
-          const vh = innerHeight;
-          items.forEach((it) => {
-            const top = it.f.getBoundingClientRect().top;
-            let t = Math.max(0, Math.min(1, (vh - top) / (vh * POP_AT)));
-            const target = t * t * (3 - 2 * t);
-            it.cur += (target - it.cur) * POP_EASE;
-            it.img.style.transform = `scale(${POP_FROM + (1 - POP_FROM) * it.cur})`;
-            it.img.style.opacity = it.cur;
-          });
-          requestAnimationFrame(loop);
-        })();
       }
 
       /* ===== CURSOR TRAIL ===== */

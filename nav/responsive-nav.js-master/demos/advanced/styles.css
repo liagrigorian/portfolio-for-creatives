@@ -1,7 +1,7 @@
 /* ===== FONT: change this one line when you pick your font ===== */
 :root {
   --font: "Instrument Serif", "Times New Roman", Times, serif;
-  --ink: #08142e;
+  --ink: #020b1d;
   --bg: #fff;
   --grey: #d9d9d9;
   --gap: 8px;
@@ -107,7 +107,7 @@ html.lenis body {
   grid-column: 7/9;
   grid-row: 2/6;
   margin-top: 90px;
-  margin-right: calc(var(--pad) * -1);
+  margin-right: 0; /* lines up with "Vancouver, (CA)" - raise this (e.g. 40px) to move it further left */
 } /* small, top lines up with the bio */
 .slider-window {
   position: relative;
@@ -307,7 +307,7 @@ html.lenis body {
 }
 .v1 {
   grid-column: 6/9;
-  font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+  font-family: "Indivisible", Arial, sans-serif;
   text-transform: uppercase;
   font-size: 14px;
 }
@@ -361,7 +361,7 @@ html.lenis body {
 .c-credit {
   position: relative;
   z-index: 1;
-  font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+  font-family: "Indivisible", Arial, sans-serif;
   text-transform: uppercase;
   font-size: 13px;
   line-height: 1.35;
@@ -453,14 +453,14 @@ html.lb-open {
 }
 .lb-date {
   display: block;
-  font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+  font-family: "Indivisible", Arial, sans-serif;
   text-transform: uppercase;
   font-size: 13px;
 }
 .lb-text {
   margin-top: 8px;
   font-size: 16px;
-  line-height: 1.2;
+  line-height: normal;
 }
 
 /* ===== WELCOME POPUP ===== */
@@ -497,7 +497,7 @@ html.welcome-on {
   font-style: normal;
   text-transform: uppercase;
   font-size: clamp(16px, 1.3vw, 19px);
-  line-height: 1.2;
+  line-height: normal;
   letter-spacing: 0.01em;
 }
 .welcome p {
@@ -555,6 +555,15 @@ html.welcome-on .cursor-letter {
   }
 }
 @media (max-width: 900px) {
+  :root {
+    --thumb-cols: 4;
+  }
+  .thumbs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .thumbs figure:nth-child(n + 5) {
+    display: none;
+  }
   .c-links {
     grid-column: 1/4;
     grid-row: 2;
@@ -569,7 +578,7 @@ html.welcome-on .cursor-letter {
 }
 @media (max-width: 720px) {
   :root {
-    --thumb-cols: 2;
+    --thumb-cols: 4;
     --big: clamp(28px, 7.8vw, 44px);
     --contact: clamp(26px, 8.4vw, 42px);
   }
@@ -617,13 +626,7 @@ html.welcome-on .cursor-letter {
   .tail {
     margin-top: 60px;
   }
-  .thumbs {
-    grid-template-columns: repeat(
-      2,
-      1fr
-    ); /* phone: 2 archive images at a time */
-  }
-  .thumbs figure:nth-child(n + 3) {
+  .thumbs figure:nth-child(n + 5) {
     display: none;
   }
   .archive-big {
@@ -822,7 +825,7 @@ button *,
 }
 .bio .ind,
 .now .ind {
-  font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+  font-family: "Indivisible", Arial, sans-serif;
   text-transform: uppercase;
   font-size: 0.9em;
   line-height: 1.15;
@@ -844,7 +847,7 @@ a.more {
     font-size: 16px;
   }
   .thumbs figcaption {
-    font-size: 16px;
+    font-size: 12px;
   }
   .sec-head {
     font-size: 15px;
@@ -878,4 +881,269 @@ a.more {
     display: inline !important;
     min-width: 0 !important;
   }
+}
+
+/* very small screens: 2 archive images at a time */
+@media (max-width: 560px) {
+  :root {
+    --thumb-cols: 2;
+  }
+  .thumbs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .thumbs figure:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* image viewer arrows: small thin chevrons */
+.lb-nav svg {
+  display: block;
+  width: 12px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-width: 1;
+  fill: none;
+}
+
+/* phones: less empty space between the archive caption and the contacts */
+@media (max-width: 720px) {
+  .info {
+    min-height: 0;
+    margin-top: 28px;
+  }
+  .v-p {
+    min-height: 4.5em;
+  }
+  .contact {
+    padding-top: 36px;
+  }
+}
+
+/* ===== legend filter: click BR / ED / TP to highlight matching projects ===== */
+.legend span {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.works .item {
+  transition: opacity 0.25s;
+}
+.works.filtering .item.dim {
+  opacity: 0.15;
+}
+.legend.filtering span:not(.on) {
+  opacity: 0.35;
+}
+
+/* phones: breathing room around "And more yet to come..." (scales with the screen width) */
+@media (max-width: 720px) {
+  .tail {
+    margin-top: clamp(48px, 14vw, 80px);
+  }
+  .contact {
+    padding-top: clamp(72px, 22vw, 120px);
+  }
+}
+
+/* ===== footer: big contact lines with small labels, credit + "Go back up" ===== */
+.c-main sup {
+  display: inline-block;
+  vertical-align: top;
+  position: relative;
+  top: 0.12em;
+  margin-left: 8px;
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.c-main a:hover sup {
+  font-style: normal;
+}
+.c-credit {
+  grid-column: 6/8;
+  grid-row: 1;
+  align-self: end;
+  padding-right: 0;
+  margin-top: 0;
+}
+.c-top {
+  grid-column: 8/9;
+  grid-row: 1;
+  align-self: end;
+  justify-self: end;
+  position: relative;
+  z-index: 1;
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.c-top:hover {
+  opacity: 0.55;
+}
+@media (max-width: 900px) {
+  .c-credit {
+    grid-column: 1/6;
+    grid-row: 2;
+    margin-top: 40px;
+    align-self: start;
+  }
+  .c-top {
+    grid-column: 6/9;
+    grid-row: 2;
+    margin-top: 40px;
+    align-self: start;
+  }
+}
+@media (max-width: 720px) {
+  .c-main sup {
+    font-size: 9px;
+    margin-left: 5px;
+  }
+  .c-credit {
+    grid-column: 1/4;
+    font-size: 11px;
+  }
+  .c-top {
+    grid-column: 4/5;
+    font-size: 11px;
+  }
+}
+
+/* "Go back up": looks the same always (no italic / fade on hover or click) */
+.c-top,
+.c-top:hover,
+.c-top:focus,
+.c-top:focus-visible,
+.c-top:active,
+.contact .c-top:hover {
+  font-style: normal;
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  text-decoration: underline;
+  opacity: 1;
+  outline: none;
+  transition: none;
+}
+
+/* ===== smooth page changes: pages crossfade instead of flashing white ===== */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* browsers without page crossfade (Firefox): a soft fade-in on every page instead */
+@supports not (view-transition-name: none) {
+  body {
+    animation: pageIn 0.35s ease both;
+  }
+  @keyframes pageIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+/* ===== PROJECT PAGES (shared by all of them) ===== */
+.project .p-gallery {
+  row-gap: 140px; /* vertical space between images */
+}
+.project .p-gallery figure.center {
+  grid-column: 1/3;
+  justify-self: center;
+  width: calc((100% - var(--img-gap)) / 2); /* about half of the image area */
+}
+.project .p-gallery figure.center figcaption {
+  text-align: center;
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+@media (max-width: 720px) {
+  .project .p-gallery {
+    row-gap: 40px;
+  }
+}
+/* phones: images show in full, using the same ratio you set for desktop */
+@media (max-width: 720px) {
+  .project .p-gallery .ph {
+    aspect-ratio: var(--r);
+  }
+}
+.project .p-gallery video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* ===== PROJECT PAGES: one place to control the image gaps ===== */
+.project {
+  --img-gap: 8px; /* space between images side by side */
+}
+.project .p-gallery {
+  row-gap: 72px; /* space between one row and the next */
+}
+/* space above the images so they float, not stuck to the top */
+.project .p-gallery {
+  padding-top: clamp(48px, 7vh, 96px);
+}
+@media (max-width: 720px) {
+  .project .p-gallery {
+    padding-top: 0;
+  }
+}
+/* captions under images: Indivisible Light, all caps, centered */
+.project .p-gallery figcaption {
+  font-family: "Indivisible Light", "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  margin-top: 10px;
+}
+video.preview {
+  object-fit: cover;
+  background: #d8d8d8;
+}
+.welcome h1 {
+  font-family: "Instrument Serif", "Times New Roman", Times, serif;
+  text-transform: none;
+  font-size: clamp(20px, 1.7vw, 26px);
+}
+.welcome h1 .w-sans {
+  font-family: "Indivisible", Arial, sans-serif;
+  text-transform: uppercase;
+  font-size: 0.92em;
+  letter-spacing: 0;
+}
+.welcome h1 i {
+  font-style: italic;
+}
+/* selected text: black background, white text */
+::selection {
+  background: #000;
+  color: #fff;
+}
+::-moz-selection {
+  background: #000;
+  color: #fff;
 }
